@@ -1042,3 +1042,78 @@ img {
         max-width: 100%;
     }
 }
+/* FOS WhatsApp Chat Button */
+.whatsapp-chat {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background: #171717;
+  color: #d4af37;
+  border: 1px solid #d4af37;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease;
+}
+
+.whatsapp-chat:hover {
+  transform: translateY(-3px);
+  background: #252525;
+}
+
+.chat-icon {
+  font-size: 24px;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-chat {
+    bottom: 16px;
+    right: 16px;
+    padding: 12px 16px;
+  }
+}
+/* FOS WhatsApp Chat Button */
+.whatsapp-chat {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 20px;
+  background: #25D366;
+  color: #ffffff;
+  border: none;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.whatsapp-chat:hover {
+  background: #1DA851;
+  transform: translateY(-3px);
+}
+
+.whatsapp-logo {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 480px) {
+  .whatsapp-chat {
+    bottom: 16px;
+    right: 16px;
+    padding: 12px 16px;
+  }
+}
