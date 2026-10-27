@@ -10,14 +10,16 @@
 
 <body>
 
+  <!-- Skip link for accessibility -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
   <!-- Navigation -->
   <header class="header">
     <a href="index.html" class="logo">
-      <img src="image/fos-logo-new.jpeg"alt="Friends of Society Logo">
+      <img src="image/fos-logo-new.jpeg" alt="Friends of Society Logo">
     </a>
 
-    <button class="menu-toggle" id="menuToggle"
-      aria-label="Toggle navigation" aria-expanded="false">
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
       ☰
     </button>
 
@@ -32,7 +34,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
 
     <!-- Hero -->
     <section class="hero" id="home">
@@ -51,8 +53,7 @@
         </div>
       </div>
       <div class="hero-image">
-        <img src="image/community gathering.jpeg"
-          alt="Community members working together">
+        <img src="image/community gathering.jpeg" alt="Community members working together">
       </div>
     </section>
 
@@ -329,18 +330,22 @@
       <div class="potential-partners">
         <h3>Potential Aligned Partners</h3>
         <p>Organizations identified for potential alignment in the FOS document:</p>
-        <div class="focus-area partner-logos">
-          <div class="partner-logo">
-            <img src="image\shofco-sacco-Logo-Official-transparent.png" alt="SHOFCO Logo">
+        <div class="partner-logos">
+          <div class="partner-card">
+            <img src="image/shofco-sacco-Logo-Official-transparent.png" alt="SHOFCO Logo">
+            <span>SHOFCO</span>
           </div>
-          <div class="partner-logo">
+          <div class="partner-card">
             <img src="image/cfk africa logo.png" alt="CFK Africa Logo">
+            <span>CFK Africa</span>
           </div>
-          <div class="partner-logo">
+          <div class="partner-card">
             <img src="image/GBM-Logo-Official.png" alt="Green Belt Movement Logo">
+            <span>Green Belt Movement</span>
           </div>
-          <div class="partner-logo">
+          <div class="partner-card">
             <img src="image/google green.png" alt="Google Sustainability Logo">
+            <span>Google Sustainability</span>
           </div>
         </div>
         <p class="source-note">
@@ -369,74 +374,61 @@
       <div class="contact-grid">
         <div class="contact-info">
           <h3>Contact Friends of Society</h3>
+          
           <div class="contact-item">
-    <span class="contact-icon">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="14" rx="2"
-                  fill="none" stroke="currentColor" stroke-width="2"/>
-            <path d="M4 7l8 6 8-6" fill="none"
-                  stroke="currentColor" stroke-width="2"/>
-        </svg>
-    </span>
-    <div>
-        <strong>Email</strong>
-        <a href="mailto:ofsocietyfriends@gmail.com">
-            ofsocietyfriends@gmail.com
-        </a>
-    </div>
-</div>
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:ofsocietyfriends@gmail.com">ofsocietyfriends@gmail.com</a>
+            </div>
+          </div>
 
-<div class="contact-item">
-    <span class="contact-icon">
-        <svg viewBox="0 0 24 24">
-            <rect x="3" y="3" width="18" height="18" rx="5"
-                  fill="none" stroke="currentColor" stroke-width="2"/>
-            <circle cx="12" cy="12" r="4" fill="none"
-                    stroke="currentColor" stroke-width="2"/>
-            <circle cx="17.5" cy="6.5" r="1.2"
-                    fill="currentColor"/>
-        </svg>
-    </span>
-    <div>
-        <strong>Instagram</strong>
-        <a href="https://www.instagram.com/friends.of.society/"
-           target="_blank" rel="noopener noreferrer">
-            @friends.of.society
-        </a>
-    </div>
-</div>
-          <p>Chairperson: Abigael Hawii</p>
           <div class="contact-item">
-    <span class="contact-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"/>
-        </svg>
-    </span>
-    <div>
-        <strong>Phone</strong>
-        <a href="tel:+254711667112">0711 667 112</a>
-    </div>
-</div>
-        </p>Deputy Chairperson: Peter Kimani</p>
-        <div class="contact-item">
-    <span class="contact-icon">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linejoin="round"/>
-        </svg>
-    </span>
-    <div>
-        <strong>Phone</strong>
-        <a href="tel:+254769506760">0769 506 760</a>
-    </div>
-</div>
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/friends.of.society/" target="_blank" rel="noopener noreferrer">@friends.of.society</a>
+            </div>
+          </div>
+
+          <div class="contact-person-details">
+            <p><strong>Chairperson:</strong> Abigael Hawii</p>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+254711667112">0711 667 112</a>
+              </div>
+            </div>
+
+            <p><strong>Deputy Chairperson:</strong> Peter Kimani</p>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+254769506760">0769 506 760</a>
+              </div>
+            </div>
+          </div>
         </div>
 
         <form class="contact-form" id="contactForm">
@@ -451,11 +443,11 @@
           <label for="interest">How would you like to help?</label>
           <select id="interest" name="interest" required>
             <option value="">Choose an option</option>
-            <option>Become a sponsor</option>
-            <option>Partner with FOS</option>
-            <option>Volunteer or collaborate</option>
-            <option>Offer in-kind support</option>
-            <option>General enquiry</option>
+            <option value="Become a sponsor">Become a sponsor</option>
+            <option value="Partner with FOS">Partner with FOS</option>
+            <option value="Volunteer or collaborate">Volunteer or collaborate</option>
+            <option value="Offer in-kind support">Offer in-kind support</option>
+            <option value="General enquiry">General enquiry</option>
           </select>
 
           <label for="message">Your message</label>
@@ -465,10 +457,6 @@
             Prepare Enquiry
           </button>
           <p id="formMessage" role="status" aria-live="polite"></p>
-          <p class="source-note">
-            This form prepares an email; it does not store or send submissions
-            to a server.
-          </p>
         </form>
       </div>
     </section>
@@ -490,20 +478,20 @@
     </p>
   </footer>
 
-  <script src="script.js"></script>
-  <!-- FOS WhatsApp Chat Button -->
-<a
-  href="https://wa.me/254141613309?text=Hello%20FOS%20team!%20I%20would%20like%20to%20make%20an%20enquiry."
-  class="whatsapp-chat"
-  target="_blank"
-  rel="noopener noreferrer"
-  aria-label="Chat with FOS on WhatsApp"
->
-  <svg viewBox="0 0 32 32" class="whatsapp-logo" aria-hidden="true">
-    <path fill="currentColor" d="M16 .5A15.3 15.3 0 0 0 2.8 23.6L.7 31.5l8.1-2.1A15.5 15.5 0 1 0 16 .5Zm0 27.8c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
-  </svg>
-  <span>Chat with us</span>
-</a>
+  <!-- FOS WhatsApp Floating Chat Button -->
+  <a
+    href="https://wa.me/254141613309?text=Hello%20FOS%20team!%20I%20would%20like%20to%20make%20an%20enquiry."
+    class="whatsapp-chat"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat with FOS on WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" class="whatsapp-logo" aria-hidden="true">
+      <path fill="currentColor" d="M16 .5A15.3 15.3 0 0 0 2.8 23.6L.7 31.5l8.1-2.1A15.5 15.5 0 1 0 16 .5Zm0 27.8c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
+    </svg>
+    <span>Chat with us</span>
+  </a>
 
+  <script src="script.js"></script>
 </body>
 </html>
