@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FOS Admin Dashboard — manage programs, events, and review community article submissions.">
+  <title>Admin Dashboard | Friends of Society</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Noindex: admin pages should not be indexed by search engines -->
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="image/fos-logo-new.jpeg" alt="Friends of Society Logo">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation">
+      <a href="index.html">← Back to Website</a>
+      <span id="adminNavUser" style="color:var(--gold);font-size:13px;"></span>
+      <button id="adminSignOutBtn" class="nav-button" style="cursor:pointer;background:transparent;border:1px solid var(--gold);color:var(--gold-light);display:none;">Sign Out</button>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Admin Login Screen -->
+    <section class="section auth-section" id="adminLoginSection">
+      <div class="auth-container" style="max-width:500px;">
+        <div class="auth-intro" style="text-align:center;margin-bottom:28px;">
+          <p class="eyebrow">FOS ADMINISTRATION</p>
+          <h2>Admin <span class="gold">Sign In</span></h2>
+          <p style="color:#716d64;font-size:14px;">This area is restricted to authorised FOS administrators only.</p>
+        </div>
+
+        <form id="adminLoginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="adminEmail">Admin email <span aria-hidden="true">*</span></label>
+            <input type="email" id="adminEmail" name="adminEmail" required placeholder="admin@fos.org" autocomplete="username email">
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password <span aria-hidden="true">*</span></label>
+            <input type="password" id="adminPassword" name="adminPassword" required placeholder="Your admin password" autocomplete="current-password">
+          </div>
+          <button type="submit" class="button button-gold auth-submit">Sign In to Dashboard</button>
+          <p id="adminLoginMessage" role="status" aria-live="polite" style="margin-top:14px;font-weight:bold;font-size:14px;"></p>
+        </form>
+
+        <p style="margin-top:24px;font-size:13px;color:#999;text-align:center;">
+          Default admin: <strong>admin@fos.org</strong> / password: <strong>fos2024admin</strong><br>
+          <em style="font-size:12px;">Change these credentials in script.js before deployment.</em>
+        </p>
+      </div>
+    </section>
+
+    <!-- Admin Dashboard (shown after login) -->
+    <section class="section hidden" id="adminDashboard">
+      <div style="margin-bottom:36px;">
+        <p class="eyebrow">FOS ADMINISTRATION</p>
+        <h2 style="font-size:clamp(26px,3vw,38px);">Admin <span class="gold">Dashboard</span></h2>
+        <p style="color:#716d64;">Manage programs, events, and community article submissions.</p>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="admin-tabs" role="tablist">
+        <button class="admin-tab active" data-tab="tab-articles" role="tab" aria-selected="true">
+          📝 Article Submissions
+          <span class="badge" id="pendingBadge">0</span>
+        </button>
+        <button class="admin-tab" data-tab="tab-programs" role="tab" aria-selected="false">
+          📋 Post Program
+        </button>
+        <button class="admin-tab" data-tab="tab-events" role="tab" aria-selected="false">
+          📅 Post Event
+        </button>
+        <button class="admin-tab" data-tab="tab-members" role="tab" aria-selected="false">
+          👥 Registered Members
+        </button>
+      </div>
+
+      <!-- Tab: Article Submissions -->
+      <div class="admin-panel" id="tab-articles">
+        <h3 style="margin-bottom:20px;">Community Article Submissions</h3>
+        <p style="color:#716d64;font-size:14px;margin-bottom:24px;">
+          Review and approve or reject article submissions from community members.
+          Only approved articles are published on the Impact page.
+        </p>
+        <div id="articleSubmissionsContainer">
+          <p style="color:#999;font-style:italic;">No pending submissions.</p>
+        </div>
+      </div>
+
+      <!-- Tab: Post Program -->
+      <div class="admin-panel hidden" id="tab-programs">
+        <h3 style="margin-bottom:20px;">Post a New Program</h3>
+        <form id="postProgramForm" class="auth-form admin-post-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="progTitle">Program title <span aria-hidden="true">*</span></label>
+              <input type="text" id="progTitle" name="progTitle" required placeholder="e.g. Youth Digital Literacy Program">
+            </div>
+            <div class="form-group">
+              <label for="progCategory">Category <span aria-hidden="true">*</span></label>
+              <select id="progCategory" name="progCategory" required>
+                <option value="">Select category</option>
+                <option value="Education · Mentorship">Education · Mentorship</option>
+                <option value="Health · Advocacy">Health · Advocacy</option>
+                <option value="Skills & Livelihoods">Skills & Livelihoods</option>
+                <option value="Girl Child & Advocacy">Girl Child & Advocacy</option>
+                <option value="Community Action">Community Action</option>
+                <option value="Innovation">Innovation</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="progDesc">Description <span aria-hidden="true">*</span></label>
+            <textarea id="progDesc" name="progDesc" rows="4" required
+              placeholder="Describe the program — what it does, who it targets, and expected outcomes."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="progImageUrl">Image URL (optional)</label>
+            <input type="text" id="progImageUrl" name="progImageUrl" placeholder="image/your-image.jpg or https://...">
+          </div>
+          <button type="submit" class="button button-gold">Publish Program</button>
+          <p id="postProgramMessage" role="status" aria-live="polite" style="margin-top:14px;font-weight:bold;font-size:14px;"></p>
+        </form>
+
+        <div style="margin-top:40px;">
+          <h4 style="margin-bottom:16px;color:var(--black);">Published Programs</h4>
+          <div id="adminProgramsList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Post Event -->
+      <div class="admin-panel hidden" id="tab-events">
+        <h3 style="margin-bottom:20px;">Post a New Event</h3>
+        <form id="postEventForm" class="auth-form admin-post-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventTitle">Event title <span aria-hidden="true">*</span></label>
+              <input type="text" id="eventTitle" name="eventTitle" required placeholder="e.g. Annual Youth Forum 2027">
+            </div>
+            <div class="form-group">
+              <label for="eventDate">Date <span aria-hidden="true">*</span></label>
+              <input type="date" id="eventDate" name="eventDate" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventLocation">Location <span aria-hidden="true">*</span></label>
+              <input type="text" id="eventLocation" name="eventLocation" required placeholder="e.g. Getathuru Community Centre">
+            </div>
+            <div class="form-group">
+              <label for="eventStatus">Status</label>
+              <select id="eventStatus" name="eventStatus">
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Recurring">Recurring</option>
+                <option value="Completed">Completed</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="eventDesc">Description <span aria-hidden="true">*</span></label>
+            <textarea id="eventDesc" name="eventDesc" rows="4" required
+              placeholder="Describe the event — agenda, who should attend, how to register, etc."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="eventImageUrl">Image URL (optional)</label>
+            <input type="text" id="eventImageUrl" name="eventImageUrl" placeholder="image/your-image.jpg or https://...">
+          </div>
+          <button type="submit" class="button button-gold">Publish Event</button>
+          <p id="postEventMessage" role="status" aria-live="polite" style="margin-top:14px;font-weight:bold;font-size:14px;"></p>
+        </form>
+
+        <div style="margin-top:40px;">
+          <h4 style="margin-bottom:16px;color:var(--black);">Published Events</h4>
+          <div id="adminEventsList"></div>
+        </div>
+      </div>
+
+      <!-- Tab: Members -->
+      <div class="admin-panel hidden" id="tab-members">
+        <h3 style="margin-bottom:20px;">Registered Community Members</h3>
+        <p style="color:#716d64;font-size:14px;margin-bottom:24px;">
+          People who have registered through the Get Involved page. Newsletter subscribers will be
+          notified when you publish a new program or event.
+        </p>
+        <div id="membersList"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-brand">FRIENDS OF <span class="gold">SOCIETY</span></a>
+    <p>Admin Area — Restricted Access</p>
+    <p class="copyright" style="border-top:1px solid #39352b;padding-top:20px;margin-top:20px;">
+      © <span id="year"></span> Friends of Society. All rights reserved.
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

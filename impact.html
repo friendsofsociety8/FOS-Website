@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Read field stories and community updates from Friends of Society (FOS). Real stories of change from the communities we serve.">
+  <title>Our Impact & Field Stories | Friends of Society</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="image/fos-logo-new.jpeg" alt="Friends of Society Logo">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="impact.html" class="nav-active">Our Impact</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="get-involved.html" class="nav-button">Get Involved</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <p class="eyebrow">THE DIFFERENCE WE MAKE</p>
+        <h1>Our Impact & <span class="gold">Field Stories</span></h1>
+        <p>Real accounts of change from the communities we serve — written by the people living it.</p>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section impact" id="stats">
+      <div class="section-heading">
+        <p class="eyebrow">BY THE NUMBERS</p>
+        <h2>Impact <span class="gold">At a Glance</span></h2>
+      </div>
+      <div class="stats-grid">
+        <article class="stat">
+          <strong>150+</strong>
+          <p>Participants in FOS programs</p>
+        </article>
+        <article class="stat">
+          <strong>500</strong>
+          <p>Youth targeted annually</p>
+        </article>
+        <article class="stat">
+          <strong>50%</strong>
+          <p>Girls participation target</p>
+        </article>
+        <article class="stat">
+          <strong>5</strong>
+          <p>Sustainable projects targeted</p>
+        </article>
+      </div>
+      <div class="reporting-note">
+        <h3>Accountability Matters</h3>
+        <p>FOS aims to report progress quarterly and track sustainable outcomes across all programs.</p>
+      </div>
+    </section>
+
+    <!-- Published Articles / Field Stories -->
+    <section class="section" id="articles">
+      <div class="section-heading">
+        <p class="eyebrow">STORIES FROM THE GROUND</p>
+        <h2>Field <span class="gold">Stories</span></h2>
+        <p>
+          These articles are written by community members who have witnessed and experienced
+          change first-hand. All submissions are reviewed and approved by FOS administrators
+          before publication to ensure accuracy and integrity.
+        </p>
+      </div>
+
+      <!-- Published articles rendered by JS (approved submissions only) -->
+      <div class="articles-grid" id="articlesGrid"></div>
+
+      <!-- Shown when no approved articles exist yet -->
+      <div id="noArticlesMsg" style="text-align:center;padding:50px 20px;background:var(--white);border-radius:8px;max-width:620px;margin:0 auto;">
+        <p style="font-size:40px;margin-bottom:16px;">✍️</p>
+        <h3 style="color:var(--black);margin-bottom:10px;">No published stories yet</h3>
+        <p style="color:#716d64;font-size:15px;">
+          This is where real accounts of change from our communities will live.
+          Stories are submitted by community members and reviewed by the FOS team
+          before publication. Be the first to share yours.
+        </p>
+        <a href="#submit-story" class="button button-gold" style="margin-top:20px;display:inline-block;">Share Your Story</a>
+      </div>
+    </section>
+
+    <!-- Submit a Story -->
+    <section class="section" id="submit-story" style="background:#eae2d4;">
+      <div class="section-heading">
+        <p class="eyebrow">SHARE YOUR STORY</p>
+        <h2>Have You Seen <span class="gold">Change?</span></h2>
+        <p>
+          If you are part of a community that FOS has touched, we want to hear from you.
+          Your story could inspire others. All submissions are reviewed by our admin team
+          before being published — we will never post anything without your consent.
+        </p>
+      </div>
+
+      <form class="article-submit-form" id="articleSubmitForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="authorName">Your full name <span aria-hidden="true">*</span></label>
+            <input type="text" id="authorName" name="authorName" required placeholder="e.g. Mary Wanjiku">
+          </div>
+          <div class="form-group">
+            <label for="authorLocation">Your community / location <span aria-hidden="true">*</span></label>
+            <input type="text" id="authorLocation" name="authorLocation" required placeholder="e.g. Getathuru, Nairobi">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="articleTitle">Story title <span aria-hidden="true">*</span></label>
+          <input type="text" id="articleTitle" name="articleTitle" required placeholder="Give your story a title">
+        </div>
+
+        <div class="form-group">
+          <label for="articleCategory">Category <span aria-hidden="true">*</span></label>
+          <select id="articleCategory" name="articleCategory" required>
+            <option value="">Select a category</option>
+            <option value="Community Projects">Community Projects</option>
+            <option value="Youth & Education">Youth & Education</option>
+            <option value="Health & Wellness">Health & Wellness</option>
+            <option value="Girl Child & Advocacy">Girl Child & Advocacy</option>
+            <option value="Skills & Livelihoods">Skills & Livelihoods</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="articleBody">Your story <span aria-hidden="true">*</span></label>
+          <textarea id="articleBody" name="articleBody" rows="10" required
+            placeholder="Write your story here. Share what happened, how FOS helped, what changed in your life or community..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="authorContact">Your email or phone (for verification — not published) <span aria-hidden="true">*</span></label>
+          <input type="text" id="authorContact" name="authorContact" required placeholder="e.g. example@email.com or 07XX XXX XXX">
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="consentPublish" name="consentPublish" required>
+            <span>I consent to my story being reviewed and, if approved, published on the FOS website.</span>
+          </label>
+        </div>
+
+        <button type="submit" class="button button-gold">Submit Your Story</button>
+        <p id="articleFormMessage" role="status" aria-live="polite" style="margin-top:14px;font-weight:bold;"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-brand">FRIENDS OF <span class="gold">SOCIETY</span></a>
+    <p>Empowering Communities | Inspiring Change | Building the Future</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="impact.html">Our Impact</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="get-involved.html">Get Involved</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Friends of Society. All rights reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/254141613309?text=Hello%20FOS%20team!%20I%20would%20like%20to%20make%20an%20enquiry."
+    class="whatsapp-chat" target="_blank" rel="noopener noreferrer" aria-label="Chat with FOS on WhatsApp">
+    <svg viewBox="0 0 32 32" class="whatsapp-logo" aria-hidden="true">
+      <path fill="currentColor" d="M16 .5A15.3 15.3 0 0 0 2.8 23.6L.7 31.5l8.1-2.1A15.5 15.5 0 1 0 16 .5Zm0 27.8c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
+    </svg>
+    <span>Chat with us</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

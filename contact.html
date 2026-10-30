@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Friends of Society (FOS). Reach out to partner, volunteer, sponsor or make a general enquiry.">
+  <title>Contact Us | Friends of Society</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <img src="image/fos-logo-new.jpeg" alt="Friends of Society Logo">
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav class="navigation" id="navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="impact.html">Our Impact</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html" class="nav-active">Contact</a>
+      <a href="get-involved.html" class="nav-button">Get Involved</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+      <div class="page-hero-content">
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h1>Be Part of the <span class="gold">Change</span></h1>
+        <p>Partner, sponsor, collaborate or simply learn more about what we do.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Friends of Society</h3>
+
+          <div class="contact-item">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:ofsocietyfriends@gmail.com">ofsocietyfriends@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/>
+              </svg>
+            </span>
+            <div>
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/friends.of.society/" target="_blank" rel="noopener noreferrer">@friends.of.society</a>
+            </div>
+          </div>
+
+          <div class="contact-person-details">
+            <p><strong>Chairperson:</strong> Abigael Hawii</p>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+254711667112">0711 667 112</a>
+              </div>
+            </div>
+
+            <p><strong>Deputy Chairperson:</strong> Peter Kimani</p>
+            <div class="contact-item">
+              <span class="contact-icon">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 3h4l2 5-3 2a15 15 0 006 6l2-3 5 2v4c0 1-1 2-2 2C10 21 3 14 3 5c0-1 1-2 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:+254769506760">0769 506 760</a>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:24px;padding:20px;background:#e8e3d8;border-radius:8px;border-left:3px solid var(--gold);">
+            <p style="font-size:14px;font-weight:700;color:var(--black);margin-bottom:8px;">Want to become a partner?</p>
+            <p style="font-size:13px;color:#716d64;margin-bottom:12px;">View our partnership tiers and payment instructions to get started.</p>
+            <a href="donate.html" class="button button-gold" style="font-size:13px;padding:10px 16px;">View Payment Instructions</a>
+          </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <h3>Send an Enquiry</h3>
+
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" required>
+
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" required>
+
+          <label for="interest">How would you like to help?</label>
+          <select id="interest" name="interest" required>
+            <option value="">Choose an option</option>
+            <option value="Become a sponsor">Become a sponsor</option>
+            <option value="Partner with FOS">Partner with FOS</option>
+            <option value="Volunteer or collaborate">Volunteer or collaborate</option>
+            <option value="Offer in-kind support">Offer in-kind support</option>
+            <option value="General enquiry">General enquiry</option>
+          </select>
+
+          <label for="message">Your message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+
+          <button class="button button-gold" type="submit">Prepare Enquiry</button>
+          <p id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <a href="index.html" class="footer-brand">FRIENDS OF <span class="gold">SOCIETY</span></a>
+    <p>Empowering Communities | Inspiring Change | Building the Future</p>
+    <div class="footer-links">
+      <a href="about.html">About</a>
+      <a href="programs.html">Programs</a>
+      <a href="impact.html">Our Impact</a>
+      <a href="partners.html">Partners</a>
+      <a href="contact.html">Contact</a>
+      <a href="get-involved.html">Get Involved</a>
+    </div>
+    <p class="copyright">© <span id="year"></span> Friends of Society. All rights reserved.</p>
+  </footer>
+
+  <a href="https://wa.me/254141613309?text=Hello%20FOS%20team!%20I%20would%20like%20to%20make%20an%20enquiry."
+    class="whatsapp-chat" target="_blank" rel="noopener noreferrer" aria-label="Chat with FOS on WhatsApp">
+    <svg viewBox="0 0 32 32" class="whatsapp-logo" aria-hidden="true">
+      <path fill="currentColor" d="M16 .5A15.3 15.3 0 0 0 2.8 23.6L.7 31.5l8.1-2.1A15.5 15.5 0 1 0 16 .5Zm0 27.8c-2.4 0-4.7-.7-6.7-2l-.5-.3-4.8 1.3 1.3-4.7-.3-.5A12.4 12.4 0 1 1 16 28.3Zm6.8-9.3c-.4-.2-2.1-1-2.4-1.1-.3-.1-.6-.2-.8.2-.2.4-.9 1.1-1.1 1.3-.2.2-.4.3-.8.1-.4-.2-1.5-.5-2.8-1.7-1-.9-1.7-2-1.9-2.3-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.2.1-.5 0-.7-.1-.2-.8-1.9-1.1-2.6-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5-.3.4-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5.1.8.3 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 2.1-.9 2.4-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5Z"/>
+    </svg>
+    <span>Chat with us</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
