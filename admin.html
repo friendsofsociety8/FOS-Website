@@ -50,8 +50,7 @@
         </form>
 
         <p style="margin-top:24px;font-size:13px;color:#999;text-align:center;">
-          Default admin: <strong>admin@fos.org</strong> / password: <strong>fos2024admin</strong><br>
-          <em style="font-size:12px;">Change these credentials in script.js before deployment.</em>
+          Contact FOS management to receive your admin credentials.
         </p>
       </div>
     </section>
@@ -78,6 +77,12 @@
         </button>
         <button class="admin-tab" data-tab="tab-members" role="tab" aria-selected="false">
           👥 Registered Members
+        </button>
+        <button class="admin-tab" data-tab="tab-enquiries" role="tab" aria-selected="false">
+          ✉️ Enquiries
+        </button>
+        <button class="admin-tab" data-tab="tab-password" role="tab" aria-selected="false">
+          🔑 Change Password
         </button>
       </div>
 
@@ -192,6 +197,40 @@
         <div id="membersList"></div>
       </div>
 
+      <!-- Tab: Enquiries -->
+      <div class="admin-panel hidden" id="tab-enquiries">
+        <h3 style="margin-bottom:20px;">Contact Form Enquiries</h3>
+        <p style="color:#716d64;font-size:14px;margin-bottom:24px;">
+          All messages submitted through the Contact page are stored here in addition to being
+          sent to your email client.
+        </p>
+        <div id="adminEnquiriesList"></div>
+      </div>
+
+      <!-- Tab: Change Password -->
+      <div class="admin-panel hidden" id="tab-password">
+        <h3 style="margin-bottom:20px;">Change Admin Password</h3>
+        <p style="color:#716d64;font-size:14px;margin-bottom:24px;">
+          Update your admin password. Use at least 8 characters.
+        </p>
+        <form id="changePasswordForm" class="auth-form admin-post-form" novalidate style="max-width:420px;">
+          <div class="form-group">
+            <label for="oldPassword">Current password <span aria-hidden="true">*</span></label>
+            <input type="password" id="oldPassword" name="oldPassword" required autocomplete="current-password">
+          </div>
+          <div class="form-group">
+            <label for="newPassword">New password <span aria-hidden="true">*</span></label>
+            <input type="password" id="newPassword" name="newPassword" required placeholder="At least 8 characters" autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm new password <span aria-hidden="true">*</span></label>
+            <input type="password" id="confirmPassword" name="confirmPassword" required autocomplete="new-password">
+          </div>
+          <button type="submit" class="button button-gold">Update Password</button>
+          <p id="changePasswordMessage" role="status" aria-live="polite" style="margin-top:14px;font-weight:bold;font-size:14px;"></p>
+        </form>
+      </div>
+
     </section>
 
   </main>
@@ -204,6 +243,19 @@
     </p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Rewrite local image/ paths to Supabase Storage URLs -->
+  <script>
+    (function() {
+      const BASE = 'https://zxfgtrdsgnxmrsfhvzps.supabase.co/storage/v1/object/public/fos-images/';
+      document.querySelectorAll('img[src]').forEach(img => {
+        const src = img.getAttribute('src');
+        if (src && src.startsWith('image/')) {
+          img.src = BASE + src.replace('image/', '').replace(/\s+/g, '-');
+        }
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>

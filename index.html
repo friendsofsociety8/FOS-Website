@@ -223,6 +223,19 @@
     <span>Chat with us</span>
   </a>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Rewrite local image/ paths to Supabase Storage URLs -->
+  <script>
+    (function() {
+      const BASE = 'https://zxfgtrdsgnxmrsfhvzps.supabase.co/storage/v1/object/public/fos-images/';
+      document.querySelectorAll('img[src]').forEach(img => {
+        const src = img.getAttribute('src');
+        if (src && src.startsWith('image/')) {
+          img.src = BASE + src.replace('image/', '').replace(/\s+/g, '-');
+        }
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>

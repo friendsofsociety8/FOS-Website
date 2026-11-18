@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FOS — Upload Images to Supabase Storage</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f6f1e8;
+      color: #302e29;
+      padding: 40px 24px;
+      line-height: 1.6;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 36px 40px;
+      max-width: 760px;
+      margin: 0 auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    h1 { font-size: 26px; color: #11110f; margin-bottom: 6px; }
+    .subtitle { color: #716d64; font-size: 15px; margin-bottom: 28px; }
+    .step {
+      border-left: 3px solid #c5a15b;
+      padding: 14px 20px;
+      margin-bottom: 16px;
+      background: #fdfcf9;
+      border-radius: 0 6px 6px 0;
+    }
+    .step strong { display: block; font-size: 15px; color: #11110f; margin-bottom: 4px; }
+    .step p { font-size: 13px; color: #716d64; }
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin: 24px 0 6px;
+    }
+    input[type="file"] {
+      width: 100%;
+      padding: 10px;
+      border: 2px dashed #c5a15b;
+      border-radius: 6px;
+      background: #fdf9f0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    button {
+      display: inline-block;
+      margin-top: 20px;
+      background: #c5a15b;
+      color: #11110f;
+      border: none;
+      padding: 14px 32px;
+      font-size: 15px;
+      font-weight: 700;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover { background: #e0c783; }
+    button:disabled { background: #ccc; cursor: not-allowed; }
+    #progress {
+      margin-top: 28px;
+      display: none;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      background: #f3eee5;
+    }
+    .file-row.success { background: #d4edda; color: #155724; }
+    .file-row.error   { background: #f8d7da; color: #721c24; }
+    .file-row.pending { background: #fff3cd; color: #856404; }
+    .icon { font-size: 18px; flex-shrink: 0; }
+    #summary {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+    }
+    #summary.done { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    #summary.partial { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+    .urls-box {
+      margin-top: 20px;
+      background: #11110f;
+      color: #e0c783;
+      padding: 18px 20px;
+      border-radius: 6px;
+      font-family: monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      display: none;
+    }
+    .copy-btn {
+      margin-top: 10px;
+      background: #1b1a17;
+      color: #e0c783;
+      border: 1px solid #c5a15b;
+      padding: 8px 18px;
+      font-size: 13px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: #39352b; }
+    .warning {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 6px;
+      padding: 14px 18px;
+      font-size: 13px;
+      color: #856404;
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>📤 Upload FOS Images to Supabase</h1>
+  <p class="subtitle">One-time setup tool — uploads all website images to the Supabase Storage bucket.</p>
+
+  <div class="warning">
+    ⚠️ <strong>Before using this tool:</strong> Make sure you have already run
+    <code>supabase-setup.sql</code> in the Supabase SQL Editor. The
+    <strong>fos-images</strong> storage bucket must exist first.
+  </div>
+
+  <div class="step">
+    <strong>Step 1 — Select all images</strong>
+    <p>Click the file picker below and select <em>all files</em> inside the <code>image/</code>
+    folder in your project. You can select multiple files at once (Ctrl+A or Cmd+A).</p>
+  </div>
+  <div class="step">
+    <strong>Step 2 — Upload</strong>
+    <p>Click the Upload button. Each image is uploaded to your <strong>fos-images</strong>
+    Supabase bucket. This replaces any file with the same name.</p>
+  </div>
+  <div class="step">
+    <strong>Step 3 — Done</strong>
+    <p>Once complete, all images will be served from Supabase Storage and the website
+    will display them correctly.</p>
+  </div>
+
+  <label for="filePicker">Select image files from your <code>image/</code> folder:</label>
+  <input type="file" id="filePicker" multiple
+    accept=".jpg,.jpeg,.png,.gif,.webp,.svg">
+
+  <button id="uploadBtn" disabled>Upload Images to Supabase</button>
+
+  <div id="progress">
+    <p style="font-weight:700;margin-bottom:12px;font-size:15px;">Upload Progress</p>
+    <div id="fileList"></div>
+  </div>
+
+  <div id="summary"></div>
+
+  <div class="urls-box" id="urlsBox"></div>
+  <button class="copy-btn" id="copyBtn" style="display:none;">Copy all URLs</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL  = 'https://zxfgtrdsgnxmrsfhvzps.supabase.co';
+  const SUPABASE_ANON = 'sb_publishable_fsUx4SLfH0F8oWw3UGwuog_KNCa_C0L';
+  const BUCKET        = 'fos-images';
+
+  const { createClient } = supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_ANON);
+
+  const filePicker = document.getElementById('filePicker');
+  const uploadBtn  = document.getElementById('uploadBtn');
+  const progress   = document.getElementById('progress');
+  const fileList   = document.getElementById('fileList');
+  const summary    = document.getElementById('summary');
+  const urlsBox    = document.getElementById('urlsBox');
+  const copyBtn    = document.getElementById('copyBtn');
+
+  filePicker.addEventListener('change', () => {
+    uploadBtn.disabled = filePicker.files.length === 0;
+    uploadBtn.textContent = filePicker.files.length > 0
+      ? `Upload ${filePicker.files.length} image${filePicker.files.length !== 1 ? 's' : ''}`
+      : 'Upload Images to Supabase';
+  });
+
+  uploadBtn.addEventListener('click', async () => {
+    const files = Array.from(filePicker.files);
+    if (!files.length) return;
+
+    uploadBtn.disabled = true;
+    progress.style.display = 'block';
+    summary.style.display = 'none';
+    urlsBox.style.display = 'none';
+    copyBtn.style.display = 'none';
+    fileList.innerHTML = '';
+
+    // Create pending rows
+    const rows = {};
+    files.forEach(f => {
+      const row = document.createElement('div');
+      row.className = 'file-row pending';
+      row.innerHTML = `<span class="icon">⏳</span><span>${f.name}</span>`;
+      fileList.appendChild(row);
+      rows[f.name] = row;
+    });
+
+    let successCount = 0;
+    let failCount    = 0;
+    const uploadedUrls = [];
+
+    for (const file of files) {
+      const row = rows[file.name];
+      // Sanitise filename: replace spaces with hyphens
+      const safeName = file.name.replace(/\s+/g, '-');
+
+      const { error } = await db.storage
+        .from(BUCKET)
+        .upload(safeName, file, { upsert: true, cacheControl: '3600' });
+
+      if (error) {
+        row.className = 'file-row error';
+        row.innerHTML = `<span class="icon">✗</span><span>${file.name} — ${error.message}</span>`;
+        failCount++;
+      } else {
+        const { data: { publicUrl } } = db.storage.from(BUCKET).getPublicUrl(safeName);
+        row.className = 'file-row success';
+        row.innerHTML = `<span class="icon">✓</span><span>${file.name}</span>
+          <a href="${publicUrl}" target="_blank" style="margin-left:auto;font-size:12px;color:#155724;">view</a>`;
+        uploadedUrls.push({ original: file.name, safe: safeName, url: publicUrl });
+        successCount++;
+      }
+    }
+
+    // Summary
+    summary.style.display = 'block';
+    if (failCount === 0) {
+      summary.className = 'done';
+      summary.innerHTML = `✅ All ${successCount} image${successCount !== 1 ? 's' : ''} uploaded successfully to Supabase Storage.`;
+    } else {
+      summary.className = 'partial';
+      summary.innerHTML = `⚠️ ${successCount} uploaded, ${failCount} failed. Check errors above.`;
+    }
+
+    // Show URLs mapping
+    if (uploadedUrls.length) {
+      const lines = uploadedUrls.map(u =>
+        `${u.original.padEnd(45)} → ${u.url}`
+      ).join('\n');
+      urlsBox.textContent = lines;
+      urlsBox.style.display = 'block';
+      copyBtn.style.display = 'inline-block';
+
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(lines).then(() => {
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => copyBtn.textContent = 'Copy all URLs', 2000);
+        });
+      });
+    }
+
+    uploadBtn.disabled = false;
+  });
+</script>
+</body>
+</html>

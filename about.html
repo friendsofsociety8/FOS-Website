@@ -139,25 +139,42 @@
         <h2>FOS <span class="gold">Leadership</span></h2>
         <p>Dedicated individuals steering the mission forward.</p>
       </div>
-      <div class="about-grid">
-        <article class="info-card">
-          <h3>Abigael Hawii</h3>
-          <p style="color:var(--gold);font-size:13px;font-weight:700;margin-bottom:10px;">CHAIRPERSON</p>
-          <p>Leading FOS with a vision for inclusive community development and grassroots empowerment.</p>
-          <p style="margin-top:12px;"><a href="tel:+254711667112" style="color:var(--gold);">0711 667 112</a></p>
+      <div class="leadership-grid">
+
+        <article class="leader-card">
+          <div class="leader-img-wrap">
+            <img src="image/FOS Board President.jpeg" alt="FOS Board President">
+          </div>
+          <div class="leader-body">
+            <p class="leader-role">BOARD PRESIDENT</p>
+            <p class="leader-desc">Providing strategic oversight and governance for FOS, ensuring the organisation stays true to its mission of empowering communities and driving sustainable change.</p>
+          </div>
         </article>
-        <article class="info-card">
-          <h3>Peter Kimani</h3>
-          <p style="color:var(--gold);font-size:13px;font-weight:700;margin-bottom:10px;">DEPUTY CHAIRPERSON</p>
-          <p>Supporting organizational strategy and ensuring programs deliver lasting impact to communities.</p>
-          <p style="margin-top:12px;"><a href="tel:+254769506760" style="color:var(--gold);">0769 506 760</a></p>
+
+        <article class="leader-card">
+          <div class="leader-img-wrap">
+            <img src="image/FOS Chief Executive Officer.jpeg" alt="FOS Chief Executive Officer">
+          </div>
+          <div class="leader-body">
+            <p class="leader-role">CHIEF EXECUTIVE OFFICER</p>
+            <p class="leader-desc">Leading day-to-day operations and program delivery across all FOS initiatives, translating the organisation's vision into measurable community impact.</p>
+          </div>
         </article>
-        <article class="info-card">
-          <h3>Join the Team</h3>
-          <p style="color:var(--gold);font-size:13px;font-weight:700;margin-bottom:10px;">VOLUNTEER & COLLABORATE</p>
-          <p>We welcome passionate individuals who want to contribute their skills, time and energy to the FOS mission.</p>
-          <p style="margin-top:12px;"><a href="get-involved.html" class="button button-gold" style="display:inline-block;margin-top:8px;">Get Involved</a></p>
+
+        <article class="leader-card">
+          <div class="leader-img-wrap">
+            <img src="image/FOS Founder & Director  of Alumni Relations.jpeg" alt="FOS Founder and Director of Alumni Relations">
+          </div>
+          <div class="leader-body">
+            <p class="leader-role">FOUNDER & DIRECTOR OF ALUMNI RELATIONS</p>
+            <p class="leader-desc">The founding force behind Friends of Society, and the driving force behind our growing alumni network — connecting past participants to continue contributing to the communities that shaped them.</p>
+          </div>
         </article>
+
+      </div>
+
+      <div style="text-align:center;margin-top:40px;">
+        <a href="get-involved.html" class="button button-gold">Join the FOS Team</a>
       </div>
     </section>
 
@@ -194,6 +211,19 @@
     <span>Chat with us</span>
   </a>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Rewrite local image/ paths to Supabase Storage URLs -->
+  <script>
+    (function() {
+      const BASE = 'https://zxfgtrdsgnxmrsfhvzps.supabase.co/storage/v1/object/public/fos-images/';
+      document.querySelectorAll('img[src]').forEach(img => {
+        const src = img.getAttribute('src');
+        if (src && src.startsWith('image/')) {
+          img.src = BASE + src.replace('image/', '').replace(/\s+/g, '-');
+        }
+      });
+    })();
+  </script>
   <script src="script.js"></script>
 </body>
 </html>
