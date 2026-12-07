@@ -157,7 +157,7 @@ function initContactForm() {
     }
 
     // Open email client as fallback
-    const recipient = 'ofsocietyfriends@gmail.com';
+    const recipient = 'friendsofsociety8@gmail.com';
     const subject   = encodeURIComponent(`FOS Enquiry: ${interest} - ${name}`);
     const body      = encodeURIComponent(
       `Name: ${name}\nEmail: ${email}\nInterest: ${interest}\n\nMessage:\n${message}`
